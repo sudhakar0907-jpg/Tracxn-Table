@@ -1,0 +1,91 @@
+@use 'sass:color';
+@use '@tracxn/pattern-base-variables/base.scss';
+
+.comp--gridtable-v2 {
+    .comp--gridtable-taxonomy__row {
+        white-space: nowrap;
+        display: table;
+        table-layout: fixed;
+        width: 100%;
+        border-bottom: 1px solid base.$color-concrete;
+        .comp--gridtable__row-cell {
+            position: relative;
+            // Need important to override gridtable hover styles
+            background: base.$color-white !important;
+            &.background-color-level-1 {
+                background: base.$color-alabaster !important;
+            }
+            &.background-color-level-2 {
+                background: #F8F8F8 !important; //$color-white-smoke + 80% opacity
+            }
+            &.background-color-level-3 {
+                background: #F5F5F5 !important; //$color-gallery + 60% opacity
+            }
+            &.background-color-level-4 {
+                background: base.$color-gallery !important;
+            }
+        }
+        &:hover {
+            > .comp--gridtable__row-cell,
+            > .comp--gridtable__row-cell-hassecondary .comp--gridtable-taxonomy__row > .comp--gridtable__row-cell {
+                // Need important to override gridtable hover styles
+                background: base.$color-hint-of-red !important;
+            }
+        }
+        .comp--gridtable-taxonomy__row-expander {
+            color: base.$color-mine-shaft;
+            font-size: 15px;
+            margin-top: -3px; // Inline block height hack
+        }
+        .comp--gridtable-taxonomy__row-expander-stroke {
+            -webkit-text-stroke: 1px base.$color-mine-shaft;
+        }
+        .comp--gridtable-taxonomy__row-space {
+            position: absolute;
+            height: calc(100% + 2px);
+            top: -1px;
+        }
+
+        // Lines config
+        &.comp--gridtable-taxonomy__row-has-lines .comp--gridtable-taxonomy__row-space {
+            &.active {
+                &:before {
+                    content: '';
+                    position: absolute;
+                    left: calc(50% - 1px);
+                    top: 0;
+                    height: 100%;
+                    width: 1px;
+                    background: base.$color-french-gray;
+                }
+            }
+            &.h-last {
+                &:after {
+                    content: '';
+                    position: absolute;
+                    left: calc(50% - 1px);
+                    top: 50%;
+                    width: calc(50% + 1px);
+                    height: 1px;
+                    background: base.$color-french-gray;
+                }
+                &.v-last {
+                    &:before {
+                        height: 50%;
+                    }
+                }
+            }
+        }
+        .comp--gridtable__row-cell-highlight {
+            background: #f3f6f8 !important; //$color-regal-blue + 5% opacity
+        }
+    }
+    .comp--gridtable__row {
+        .comp--gridtable-taxonomy__row:last-child {
+            border-bottom: none;
+        }
+    }
+    .comp--gridtable__full-max-width {
+        max-width: 100%;   
+    }
+}

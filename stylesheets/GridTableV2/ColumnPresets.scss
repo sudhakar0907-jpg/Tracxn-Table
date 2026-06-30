@@ -1,0 +1,22 @@
+@use '@tracxn/pattern-base-variables/base.scss';
+
+.comp--gridtable__column-presets__trigger {
+    width: 150px;
+    height: 25px;
+    &:hover,
+    &.comp--gridtable__column-presets__trigger--opened {
+        border-color: base.$color-bright-navy-blue;
+    }
+    .txn--flex-gap-4 {
+        gap: 4px;
+    }
+}
+
+.comp--gridtable__column-presets__option {
+    font-size: 14px;
+    &:hover, &:focus {
+        color: base.$color-curious-blue;
+        background-color: base.$color-alice-blue;
+    }
+}
+

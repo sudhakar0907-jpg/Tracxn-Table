@@ -1,0 +1,248 @@
+@use '@tracxn/pattern-base-variables/base.scss';
+
+.comp--button-unstyled {
+    background: transparent;
+    border: none;
+}
+
+.comp--button {
+    font-family: inherit;
+    transition: all 0.1s 0.02s base.$animation-curve-two;
+
+    &:focus {
+        outline-offset: 0px;
+    }
+
+    &.comp--button--min-width {
+        min-width: 70px;
+    }
+
+    &.comp--button--sm {
+        font-size: 12px;
+    }
+
+    &.comp--button--md {
+        font-size: 14px;
+        line-height: 16px;
+    }
+
+    &.comp--button--lg {
+        font-size: 16px;
+    }
+
+    &.comp--button--color-primary {
+        &.comp--button--variant-primary {
+            background-color: base.$color-bright-navy-blue;
+            border-color: base.$color-bright-navy-blue;
+            box-shadow: 0px 0px 2px 1px rgba($color: base.$color-sapphire, $alpha: 0.2);
+
+            &:hover,
+            &:focus,
+            &[data-pressed] {
+                background-color: base.$color-sapphire;
+                border-color: base.$color-sapphire;
+            }
+        }
+
+        &.comp--button--variant-secondary {
+            background-color: base.$color-ghost-white;
+            border-color: base.$color-ghost-white;
+            color: base.$color-bright-navy-blue;
+            box-shadow: 0px 0px 2px 1px rgba($color: base.$color-sapphire, $alpha: 0.12);
+
+            &:hover,
+            &:focus,
+            &[data-pressed] {
+                background-color: base.$color-alice-blue;
+                border-color: base.$color-alice-blue;
+                color: base.$color-sapphire;
+            }
+        }
+
+        &.comp--button--variant-tertiary {
+            color: base.$color-bright-navy-blue;
+
+            &:hover,
+            &:focus,
+            &[data-pressed] {
+                background-color: base.$color-alice-blue;
+                border-color: base.$color-alice-blue;
+                color: base.$color-sapphire;
+            }
+        }
+    }
+
+    &.comp--button--color-danger {
+        &.comp--button--variant-primary {
+            background-color: base.$color-firebrick;
+            border-color: base.$color-firebrick;
+            box-shadow: 0px 0px 2px 1px rgba($color: base.$color-crimson, $alpha: 0.2);
+
+            &:hover,
+            &:focus,
+            &[data-pressed] {
+                background-color: base.$color-crimson;
+                border-color: base.$color-crimson;
+            }
+        }
+
+        &.comp--button--variant-secondary {
+            background-color: base.$color-very-light-pink;
+            border-color: base.$color-very-light-pink;
+            color: base.$color-firebrick;
+            box-shadow: 0px 0px 2px 1px rgba($color: base.$color-crimson, $alpha: 0.12);
+
+            &:hover,
+            &:focus,
+            &[data-pressed] {
+                background-color: base.$color-dawn-pink;
+                border-color: base.$color-dawn-pink;
+                color: base.$color-crimson;
+            }
+        }
+
+        &.comp--button--variant-tertiary {
+            color: base.$color-firebrick;
+
+            &:hover,
+            &:focus,
+            &[data-pressed] {
+                background-color: base.$color-dawn-pink;
+                border-color: base.$color-dawn-pink;
+                color: base.$color-crimson;
+            }
+        }
+    }
+
+    &.comp--button--color-success {
+        &.comp--button--variant-primary {
+            background-color: base.$color-rain-forest;
+            border-color: base.$color-rain-forest;
+            box-shadow: 0px 0px 2px 1px rgba($color: base.$color-spruce, $alpha: 0.2);
+
+            &:hover,
+            &:focus,
+            &[data-pressed] {
+                background-color: base.$color-spruce;
+                border-color: base.$color-spruce;
+            }
+        }
+
+        &.comp--button--variant-secondary {
+            background-color: base.$color-mint-cream;
+            border-color: base.$color-mint-cream;
+            color: base.$color-rain-forest;
+            box-shadow: 0px 0px 2px 1px rgba($color: base.$color-spruce, $alpha: 0.12);
+
+            &:hover,
+            &:focus,
+            &[data-pressed] {
+                background-color: base.$color-aqua-squeeze;
+                border-color: base.$color-aqua-squeeze;
+                color: base.$color-spruce;
+            }
+        }
+
+        &.comp--button--variant-tertiary {
+            color: base.$color-rain-forest;
+
+            &:hover,
+            &:focus,
+            &[data-pressed] {
+                background-color: base.$color-aqua-squeeze;
+                border-color: base.$color-aqua-squeeze;
+                color: base.$color-spruce;
+            }
+        }
+    }
+
+    &.comp--button--color-upgrade {
+        &.comp--button--variant-primary {
+            background-color: base.$color-pumpkin-orange;
+            border-color: base.$color-pumpkin-orange;
+            box-shadow: 0px 0px 2px 1px rgba($color: base.$color-spanish-orange, $alpha: 0.2);
+
+            &:hover,
+            &:focus,
+            &[data-pressed] {
+                background-color: base.$color-spanish-orange;
+                border-color: base.$color-spanish-orange;
+            }
+        }
+
+        &.comp--button--variant-secondary {
+            background-color: base.$color-seashell;
+            border-color: base.$color-seashell;
+            color: base.$color-pumpkin-orange;
+            box-shadow: 0px 0px 2px 1px rgba($color: base.$color-spanish-orange, $alpha: 0.12);
+
+            &:hover,
+            &:focus,
+            &[data-pressed] {
+                background-color: base.$color-spring-wood;
+                border-color: base.$color-spring-wood;
+                color: base.$color-spanish-orange;
+            }
+        }
+
+        &.comp--button--variant-tertiary {
+            color: base.$color-pumpkin-orange;
+
+            &:hover,
+            &:focus,
+            &[data-pressed] {
+                background-color: base.$color-spring-wood;
+                border-color: base.$color-spring-wood;
+                color: base.$color-spanish-orange;
+            }
+        }
+    }
+
+    &:hover,
+    &:focus,
+    &[data-pressed] {
+        box-shadow: none !important;
+        color: base.$color-white;
+        text-decoration: none !important;
+    }
+
+    &.comp--button--color-subtle {
+        background-color: base.$color-white;
+        border-color: base.$color-white;
+        color: base.$color-mine-shaft;
+        box-shadow: 0px 0px 2px 1px rgba($color: base.$color-mine-shaft, $alpha: 0.15);
+
+        &:hover,
+        &:focus,
+        &[data-pressed] {
+            box-shadow: 0px 0px 0px 1px rgba($color: base.$color-mine-shaft, $alpha: 0.1) !important;
+        }
+    }
+
+    &:disabled,
+    &[aria-disabled] {
+        background-color: base.$color-solitude;
+        border-color: base.$color-solitude;
+        color: base.$color-dark-gray;
+        box-shadow: none;
+        cursor: not-allowed;
+    }
+
+    &.comp--button--variant-minimal {
+        color: base.$color-mine-shaft;
+
+        &:hover,
+        &:focus,
+        &[data-pressed] {
+            background-color: base.$color-gallery;
+            border-color: base.$color-gallery;
+        }
+
+        &:disabled,
+        &[aria-disabled] {
+            background-color: base.$color-transparent;
+            border-color: base.$color-transparent;
+            color: base.$color-dark-silver;
+        }
+    }
+}

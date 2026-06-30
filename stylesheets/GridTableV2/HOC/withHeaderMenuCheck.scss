@@ -1,0 +1,138 @@
+@use 'sass:color';
+@use '@tracxn/pattern-base-variables/base.scss';
+
+.comp--gridtable-v2 {
+    .comp--gridtable__z-index-1 {
+        z-index: 1;
+    }
+
+    .comp--gridtable__cursor-grab {
+        cursor: grab;
+    }
+
+    .comp--gridtable__column-cell--menu {
+        .comp--gridtable__column-cell--menu-left {
+            display: inline-block;
+            font-size: 12px;
+            vertical-align: top;
+        }
+
+        .comp--gridtable__column-cell--menu-middle {
+            display: inline-block;
+            vertical-align: top;
+            min-width: 0;
+
+            // "z-index: 1" is used to appear the info icon above the dropdown overlay and cause the info icon's click event to be triggered.
+            .comp-info-icon {
+                position: relative;
+                z-index: 1;
+            }
+        }
+
+        .comp--gridtable__dropdown {
+            position: absolute;
+            top: 0;
+            right: 0;
+            display: flex;
+        }
+
+        .comp--gridtable__dropdown-icon {
+            color: base.$color-curious-blue;
+            font-size: 14px;
+            background: base.$color-concrete;
+            padding: 3px 5px 1px;
+            border-radius: 50%;
+        }
+
+        .comp-icon-dropdown.comp-icon-dropdown--icon-slim {
+            .icon-dropdown__list.icon-dropdown__list--bottom-left {
+                transform: translate(5px, -10px);
+            }
+        }
+
+        &.comp--gridtable__column-cell--menu-slim {
+            .comp--gridtable__column-cell--menu-middle {
+                width: calc(100% - 22px);
+            }
+
+            .comp--gridtable__column-cell--menu-left+.comp--gridtable__column-cell--menu-middle {
+                width: calc(100% - 39px);
+            }
+        }
+    }
+}
+
+.comp--popper__popup {
+    &.comp--gridtable__dropdown-popper {
+        .icon-dropdown-popper {
+            .icon-dropdown-popper__list {
+                .icon-dropdown-popper__item {
+                    >span {
+                        border-left: none;
+                        font-size: 14px;
+                        padding: 8px 12px;
+                    }
+
+                    >span:hover {
+                        background: base.$color-alice-blue;
+                        color: base.$color-curious-blue;
+                    }
+
+                    &.dropdown__item--category--unselectable {
+                        >span:hover {
+                            background: transparent;
+                            cursor: default;
+                        }
+                    }
+                }
+
+                .icon-dropdown-popper__item--active {
+                    background: transparent;
+                    font-weight: normal;
+
+                    span {
+                        color: base.$color-curious-blue;
+                        position: relative;
+                    }
+
+                    >span::after {
+                        content: '\f00c';
+                        font-family: 'Font Awesome 6 Free';
+                        font-weight: 900;
+                        position: absolute;
+                        right: 12px;
+                    }
+                }
+
+                .icon-dropdown-popper__item--disabled {
+                    opacity: 1;
+
+                    >span {
+                        color: base.$color-aluminum;
+                    }
+                }
+
+                .dropdown__item--category--unselectable {
+                    span {
+                        font-size: 12px;
+                        font-weight: 700;
+                    }
+                }
+
+                .icon-dropdown-popper__item--grouped {
+                    &:not(.icon-dropdown-popper__item--active) {
+                        span {
+                            color: base.$color-dark-gray;
+                        }
+                    }
+                }
+
+                .icon-dropdown-popper__item--single {
+                    span {
+                        padding-left: 10px;
+                    }
+                }
+            }
+        }
+    }
+}

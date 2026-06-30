@@ -1,0 +1,24 @@
+@use '@tracxn/pattern-base-variables/base.scss';
+
+//Sticky Component stylus
+.container--fixed-position {
+    &.container--will-stick {
+        position: fixed;
+        z-index: 90;
+        overflow-x: hidden;
+    }
+    &.container--will-not-stick {
+        z-index: 1;
+    }
+}
+.container--absolute-position {
+    &.container--will-stick {
+        will-change: transform;
+        position: absolute;
+        z-index: 90;
+        overflow-x: hidden;
+    }
+    &.container--will-not-stick {
+        z-index: 1;
+    }
+}

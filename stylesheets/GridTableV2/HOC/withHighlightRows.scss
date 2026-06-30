@@ -1,0 +1,18 @@
+@use '@tracxn/pattern-base-variables/base.scss';
+
+.comp--gridtable-v2 {
+    .comp--gridtable__row-cell-highlight {
+        background: #f3f6f8 !important; //$color-regal-blue + 5% opacity
+    }
+    .comp--gridtable__row-cell-highlight-border {
+        :after {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            background: #06a8eb;
+            width: 5px;
+            height: 100%;
+        }
+    }
+}

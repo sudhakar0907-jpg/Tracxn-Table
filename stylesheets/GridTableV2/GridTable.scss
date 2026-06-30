@@ -1,0 +1,462 @@
+@use 'sass:color';
+@use '@tracxn/pattern-base-variables/base.scss';
+
+// Grid wrapper class
+// Add helper features to this class(Like sticky column shadow)
+.comp--gridtable__wrapper-v2 {
+    position: relative;
+
+    &.comp--gridtable__wrapper-sticky-shadow {
+        &:after {
+            display: none;
+            position: absolute;
+            content: '';
+            left: 0;
+            top: 0;
+            height: 100%;
+            box-shadow: inset 5px 0px 8px color.change(base.$color-mine-shaft, $alpha: 0.15);
+            z-index: 3;
+            width: 15px;
+        }
+    }
+}
+
+// Don't add position to this class, it will break sticky columns in custom scroll container
+.comp--gridtable-v2 {
+    display: flex;
+    flex-direction: column;
+    background: base.$color-white;
+
+    &.comp--gridtable__no-sticky-support {
+        &.comp--gridtable__has-parent-scroll-container {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        &.comp--gridtable__no-parent-scroll-container {
+            overflow-y: hidden;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .comp--gridtable__rows {
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+            overflow-y: auto;
+        }
+    }
+
+    &.comp--gridtable__has-sticky-support {
+        &.comp--gridtable__has-window-sticky-container {
+            overflow-x: clip;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        &.comp--gridtable__has-parent-scroll-container {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        &.comp--gridtable__no-parent-scroll-container {
+            overflow: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .comp--gridtable__columns {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+        }
+    }
+
+    // Grid border style
+    &.comp--gridtable__outer-border-style-shadow,
+    &.comp--gridtable__outer-border-style-border {
+        .comp--gridtable__column {
+            margin-top: -1px;
+        }
+    }
+
+    &.comp--gridtable__outer-border-style-none {
+        box-shadow: none;
+        border: none;
+    }
+
+    &.comp--gridtable__outer-border-style-shadow {
+        box-shadow: 0px -1px 1px color.change(black, $alpha: 0.05),
+            0px 2px 5px 1px color.change(base.$color-mine-shaft, $alpha: 0.15);
+    }
+
+    &.comp--gridtable__outer-border-style-border {
+        border: 1px solid color.change(base.$color-mine-shaft, $alpha: 0.15);
+    }
+
+    // Grid table style
+    &.comp--gridtable__table-rows-type-none,
+    &.comp--gridtable__table-rows-type-zebra {
+        .comp--gridtable__row {
+            .comp--gridtable__row-cell {
+                background: base.$color-white;
+            }
+
+            .comp--gridtable__row {
+                .comp--gridtable__row-cell {
+                    background: base.$color-transparent;
+                }
+            }
+        }
+    }
+
+    &.comp--gridtable__table-rows-type-zebra {
+        .comp--gridtable__row:nth-child(even) {
+            .comp--gridtable__row-cell {
+                background: base.$color-almost-alabaster;
+            }
+        }
+    }
+
+    // Grid horizontal borders
+    &.comp--gridtable__bordered-horizontal {
+        .comp--gridtable__row {
+            border-bottom: 1px solid base.$color-gallery;
+        }
+
+        .comp--gridtable__row-cell {
+            &.comp--gridtable__row-cell-hassecondary {
+                .comp--gridtable__row {
+                    border-bottom: 0;
+                    width: 100%;
+                }
+            }
+        }
+
+        .comp--gridtable__row-section-header {
+            border-top: 1px solid base.$color-mercury;
+            border-bottom: 1px solid base.$color-mercury;
+            margin-top: -1px;
+        }
+    }
+
+    // Grid vertical borders
+    &.comp--gridtable__bordered-vertical {
+        .comp--gridtable__row {
+            .comp--gridtable__row-cell:not(:last-child) {
+                border-right: 1px solid base.$color-gallery;
+                margin-right: -1px;
+            }
+        }
+    }
+
+    // Columns/Rows layout
+    .comp--gridtable__columns {
+        display: block;
+
+        //Remove column header last cell vertical borders
+        >.comp--gridtable__column {
+            >.comp--gridtable__column-cell:last-child:after {
+                display: none; //clear last column cell vertical borders
+            }
+        }
+    }
+
+    .comp--gridtable__rows {
+        flex: 1 1 0;
+        flex: 1; // Safari fix
+        -ms-flex: 1 1 0%; // IE 10+
+        transition: opacity 0.2s ease-out;
+
+        &.comp--gridtable__rows-resizing {
+            transition: opacity 0.3s ease-in;
+            opacity: 0.6;
+            user-select: none;
+            pointer-events: none;
+        }
+    }
+
+    // Column style
+    .comp--gridtable__column {
+        border-top: 1px solid base.$color-mercury;
+        border-bottom: 1px solid base.$color-mercury;
+        color: base.$color-dark-gray;
+        font-weight: base.$font-weight-bold;
+        font-size: 12px;
+        display: flex;
+        flex-flow: row nowrap;
+        align-items: stretch;
+        // https://bugs.chromium.org/p/chromium/issues/detail?id=927066
+        // height 100%
+        min-height: 46px;
+
+        .comp--gridtable__column {
+            border-bottom: 0;
+            border-top-color: base.$color-french-gray;
+        }
+
+        //Column header vertical border
+        .comp--gridtable__column-cell:after {
+            content: '';
+            width: 1px;
+            height: calc(100% - 8px);
+            background: base.$color-french-gray;
+            top: 4px;
+            right: 0px;
+            position: absolute;
+        }
+    }
+
+    .comp--gridtable__column-cell {
+        position: relative;
+        background: #e6ecf1; //$color-regal-blue + 10% opacity
+        flex: 1 1 0;
+        flex: 1; // Safari fix
+        -ms-flex: 1 1 0%; // IE 10+
+        white-space: normal;
+        opacity: 1 !important;
+        user-select: initial !important;
+
+        p {
+            margin: 0;
+        }
+
+        .comp--gridtable__column-cell-resize-handler {
+            transition: background 0.2s ease-in;
+        }
+
+        &:hover {
+            &.comp--gridtable__column-cell-reorderable {
+                background: #dae3ea;
+            }
+
+            .comp--gridtable__column-cell-resize-handler {
+                background: base.$color-french-gray;
+            }
+        }
+
+        .comp--gridtable__column-cell-resize-handler.active {
+            background: base.$color-curious-blue;
+        }
+
+        .comp--gridtable__column-cell-resize-handler.hide {
+            visibility: hidden;
+        }
+
+        // Split column
+        .comp--gridtable__column-cell {
+            border-bottom: 1px solid base.$color-mercury;
+            margin-bottom: -1px;
+        }
+    }
+
+    .comp--gridtable__column-cell-highlight {
+        background: #dfe6ec; //#E6ECF1, 97% opacity + #04223A, 3% opacity
+        box-shadow: inset 0 0 10px color.change(black, $alpha: 0.05);
+    }
+
+    .comp--gridtable__column-cell-content {
+        height: 100%;
+        z-index: 1;
+        line-height: normal;
+
+        :not(.opened).comp--gridtable__dropdown-icon {
+            visibility: hidden;
+        }
+
+        &:hover {
+            .comp--gridtable__dropdown-icon {
+                visibility: visible;
+            }
+        }
+    }
+
+    .comp--gridtable__column-has-secondary {
+
+        .comp--gridtable__column-cell-content,
+        .comp--gridtable__column-secondary {
+            flex: 1;
+        }
+
+        .comp--gridtable__column {
+            min-height: auto;
+        }
+    }
+
+    // Row style
+    .comp--gridtable__row {
+        color: base.$color-mine-shaft;
+        font-weight: base.$font-weight-regular;
+        font-size: 12px;
+        white-space: nowrap;
+        display: table;
+        table-layout: fixed;
+        width: 100%;
+
+        &:hover {
+            .comp--gridtable__row-cell {
+                background: #f3f6f8; //$color-regal-blue + 5% opacity
+            }
+        }
+    }
+
+    .comp--gridtable__row-cell {
+        position: relative;
+        display: table-cell;
+        height: 100%;
+        line-height: normal;
+        white-space: normal;
+
+        p {
+            margin: 0;
+        }
+    }
+
+    // Section header
+    .comp--gridtable__row-section-header {
+        background: color.change(base.$color-curious-blue, $alpha: 0.05);
+        font-weight: base.$font-weight-bold;
+    }
+
+    // Window sticky styles
+    .comp--gridtable__sticky-wrap {
+        position: relative;
+        overscroll-behavior: contain;
+
+        .comp--gridtable__sticky-headers {
+            top: 0;
+            position: -webkit-sticky;
+            position: sticky;
+            // Keeps it beneath freezed column's shadow and above freezed rows.
+            z-index: 2;
+            background-color: base.$color-concrete;
+
+            .comp--gridtable__sticky-scroller {
+                overflow: hidden;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .comp--gridtable__sticky-headers-padding {
+                background: base.$color-concrete;
+                width: calc(100% + 15px);
+                position: absolute;
+                left: -7px;
+            }
+        }
+
+        .comp--gridtable__sticky-tracks {
+            overflow-y: hidden;
+            -webkit-overflow-scrolling: touch;
+        }
+    }
+
+    .comp--gridtable__footer {
+        position: sticky;
+        left: 0;
+    }
+}
+
+// customize column class
+.comp--gridtable__columns-customizer {
+    border-radius: 7px;
+
+    .comp--gridtable__gap {
+        gap: 12px 15px;
+    }
+
+    .comp--gridtable__sticky-padding {
+        border-radius: 7px 7px 0px 0px;
+        background: base.$color-white;
+
+        &::before {
+            content: '';
+            position: absolute;
+            background: base.$color-concrete;
+            height: -webkit-fill-available;
+            width: 7px;
+            left: -7px;
+        }
+
+        &::after {
+            content: '';
+            position: absolute;
+            background: base.$color-concrete;
+            height: -webkit-fill-available;
+            width: 7px;
+            right: -7px;
+        }
+    }
+
+    .comp--gridtable__toolbar-dropdown {
+
+        &:hover,
+        &.comp--gridtable__toolbar-dropdown--opened {
+            color: base.$color-curious-blue;
+        }
+    }
+}
+
+// sticky padding div class
+.comp--gridtable__sticky-padding-wrap {
+    top: 0;
+    position: -webkit-sticky;
+    position: sticky;
+    // Keeps it above freezed columns shadow.
+    z-index: 4;
+    background: base.$color-white;
+
+    .comp--gridtable__sticky-padding-headers {
+        background: base.$color-concrete;
+        width: calc(100% + 15px);
+        position: relative;
+        left: -7px;
+    }
+}
+
+.comp--gridtable__row-density__button {
+    &:hover {
+        color: base.$color-curious-blue;
+    }
+}
+
+.comp--gridtable__row-density-option {
+    height: 30px;
+
+    &:hover {
+        color: base.$color-curious-blue;
+        background-color: base.$color-alice-blue;
+    }
+
+    .comp--gridtable__row-density__icon-check {
+        font-size: 12px;
+    }
+
+    &:first-of-type {
+        border-top-left-radius: 6px;
+        border-top-right-radius: 6px;
+    }
+
+    &:last-of-type {
+        border-bottom-left-radius: 6px;
+        border-bottom-right-radius: 6px;
+    }
+
+}
+
+.comp--gridtable__column-cell-grabbed {
+    background: #e6ecf1; //$color-regal-blue + 10% opacity
+    box-shadow: 0px 0px 4px 1px color.change(base.$color-mine-shaft, $alpha: 0.2);
+    height: 100%;
+    cursor: grabbing;
+}
+
+.comp--gridtable__row-density__relaxed {
+    gap: 6px;
+
+    .comp--gridtable__row-density__icon-minus {
+        &:nth-child(1) {
+            height: 0;
+        }
+
+        &:nth-child(2) {
+            height: 12px;
+        }
+    }
+}

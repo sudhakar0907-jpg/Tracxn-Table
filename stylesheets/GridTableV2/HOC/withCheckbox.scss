@@ -1,0 +1,21 @@
+@use '@tracxn/pattern-base-variables/base.scss';
+
+.comp--gridtable-v2 {
+    .comp--gridtable__row-cell-selected {
+        background: #f3f6f8 !important; //$color-regal-blue + 5% opacity
+    }
+}
+
+.comp--gridtable__select-all {
+    &:hover {
+        .comp--gridtable__select-all__label {
+            color: base.$color-curious-blue;
+        }
+    }
+
+    .comp--gridtable__select-all__label {
+        &.comp--gridtable__select-all__label--700 {
+            font-weight: 700;
+        }
+    }
+}

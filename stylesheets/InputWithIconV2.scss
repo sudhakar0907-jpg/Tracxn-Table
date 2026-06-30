@@ -1,0 +1,45 @@
+@use '@tracxn/pattern-base-variables/base.scss';
+
+.comp--input-with-icon {
+    .comp--input-with-icon__search-icon {
+        top: 50%;
+
+        &.comp--input-with-icon__search-icon--sm,
+        &.comp--input-with-icon__search-icon--md {
+            transform: translate3d(8px, -50%, 0);
+        }
+
+        &.comp--input-with-icon__search-icon--lg {
+            transform: translate3d(12px, -50%, 0);
+        }
+    }
+
+    .comp--input-with-icon__clear-icon {
+        top: 50%;
+        right: 0;
+
+        &.comp--input-with-icon__clear-icon--sm,
+        &.comp--input-with-icon__clear-icon--md {
+            transform: translate3d(-8px, -50%, 0);
+        }
+
+        &.comp--input-with-icon__clear-icon--lg {
+            transform: translate3d(-12px, -50%, 0);
+        }
+
+        .txn--icon-cancel:before {
+            margin: unset;
+            line-height: unset;
+        }
+    }
+
+    .comp--input-with-icon__search-icon--md,
+    .comp--input-with-icon__clear-icon--md {
+        font-size: 14px;
+    }
+
+    .comp--input-with-icon__search-icon--lg,
+    .comp--input-with-icon__clear-icon--lg {
+        font-size: 16px;
+    }
+}

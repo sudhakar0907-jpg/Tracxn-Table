@@ -1,0 +1,25 @@
+@use '@tracxn/pattern-base-variables/base.scss';
+
+.comp-elastic-loader {
+    .comp-elastic-loader__circle {
+        box-shadow: 0 1px 2px base.$color-french-gray;
+        width: 40px;
+        height: 40px;
+        &:before {
+            content: '';
+            display: block;
+            margin: 4px;
+            width: 32px;
+            height: 32px;
+            border: 3px solid base.$color-gallery;
+            border-radius: 50%;
+        }
+        &:after {
+            content: url(https://cdn.tracxn.com/images/static/Rolling.gif);
+            display: block;
+            width: 40px;
+            height: 40px;
+            transform: translate3d(0, -100%, 0);
+        }
+    }
+}

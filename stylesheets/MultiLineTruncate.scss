@@ -1,0 +1,7 @@
+.comp--Multi-line-truncate--webkit-line-clamp {
+    width: 100%;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}

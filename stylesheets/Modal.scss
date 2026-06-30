@@ -1,0 +1,139 @@
+@use '@tracxn/pattern-base-variables/base.scss';
+
+.comp-txn-modal__dialog {
+    overflow-y: auto;
+    overflow-x: hidden;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    z-index: 1040;
+    &.animated {
+        animation-duration: 0.3s;
+        animation-fill-mode: both;
+    }
+    &.fadeIn {
+        animation-name: ModalFadeIn;
+    }
+}
+
+@-webkit-keyframes ModalFadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@-moz-keyframes ModalFadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@-ms-keyframes ModalFadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@-o-keyframes ModalFadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes ModalFadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.comp-txn-modal {
+    box-shadow: 0 5px 15px rgb(0 0 0 / 50%);
+    margin: 28px auto;
+    z-index: 1040;
+    max-width: 100%;
+    @media screen and (max-width: 767px) {
+        margin: auto;
+        max-width: 100%;
+        min-height: 100%;
+        border-radius: 0 !important;
+    }
+
+    .comp-txn-modal__body {
+        @media screen and (max-width: 767px) {
+            flex: 1;
+            border-top-left-radius: 0 !important;
+            border-top-right-radius: 0 !important;
+            border-bottom-left-radius: 0 !important;
+            border-bottom-right-radius: 0 !important;
+        }
+    }
+    .comp-txn-modal__footer {
+        box-shadow: none;
+        border-top: 1px solid #e5e5e5;
+        @media screen and (max-width: 767px) {
+            position: sticky;
+            bottom: 0;
+            border-bottom-left-radius: 0 !important;
+            border-bottom-right-radius: 0 !important;
+        }
+    }
+    .comp-txn-modal__header {
+        box-shadow: none;
+        border-bottom: 1px solid #e5e5e5;
+        z-index: 1040;
+        .comp-txn-modal-header-content {
+            min-height: 34px;
+            margin: auto;
+            max-width: 100%;
+            border-bottom: none;
+            .comp-txn-modal__header-text {
+                min-width: 0;
+            }
+        }
+        @media screen and (max-width: 767px) {
+            position: sticky;
+            top: 0;
+            border-top-left-radius: 0 !important;
+            border-top-right-radius: 0 !important;
+        }
+    }
+    .comp-txn-modal-close {
+        width: 25px;
+        height: 25px;
+        z-index: 1040;
+        .comp-txn-modal-close--icon {
+            color: base.$color-aluminum;
+            &:hover {
+                color: base.$color-mine-shaft;
+            }
+        }
+    }
+    .comp-txn-modal-noheader {
+        right: 15px;
+        top: 15px;
+    }
+}
+.comp-txn-modal__backdrop {
+    z-index: 1040;
+    background: rgba(0, 0, 0, 0.4);
+    top: 0;
+    left: 0;
+    animation: ModalFadeIn 0.15s linear forwards;
+}

@@ -1,0 +1,14 @@
+@use '@tracxn/pattern-base-variables/base.scss';
+
+.comp--gridtable-v2 {
+    .comp--gridtable__row-cell:not([data-vertical-borders='true'])
+        + .comp--gridtable__row-cell[data-vertical-borders='true'],
+    .comp--gridtable__row-cell[data-vertical-borders='true']
+        + .comp--gridtable__row-cell:not([data-vertical-borders='true']) {
+        border-left: 1px solid base.$color-gallery;
+        margin-left: -1px;
+    }
+    .comp--gridtable__row-cell--split:not(:last-child) {
+        border-bottom: 1px solid base.$color-gallery;
+    }
+}

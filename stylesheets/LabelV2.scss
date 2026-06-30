@@ -1,0 +1,108 @@
+@use 'sass:color';
+@use '@tracxn/pattern-base-variables/base.scss';
+
+.comp--label,
+.comp--label__addon {
+
+    &.comp--label--md,
+    &.comp--label__addon--md {
+        font-size: 14px;
+    }
+
+    &.comp--label--lg,
+    &.comp--label__addon--lg {
+        font-size: 16px;
+    }
+}
+
+.comp--label--container {
+    .comp--label__info {
+        color: base.$color-aluminum;
+        border-radius: 50%;
+        cursor: pointer;
+        text-align: center;
+
+        .comp--label__info__message {
+            position: absolute;
+            min-width: 200px;
+            width: auto;
+            padding: 4px 8px;
+            top: 38px;
+            left: 0;
+            background: base.$color-white;
+            color: base.$color-monsoon;
+            box-shadow: base.$box-shadow;
+            border-radius: 3px;
+            font-size: 12px;
+            z-index: -1;
+            visibility: hidden;
+            opacity: 0;
+            text-transform: initial;
+
+            &:before,
+            &:after {
+                content: '';
+                position: absolute;
+                display: inline-block;
+            }
+
+            &:before {
+                top: -7px;
+                left: 5px;
+                border-right: 7px solid transparent;
+                border-bottom: 7px solid base.$color-monsoon;
+                border-left: 7px solid transparent;
+                border-bottom-color: color.change(base.$color-mine-shaft, $alpha: 0.1);
+            }
+
+            &:after {
+                top: -6px;
+                left: 6px;
+                border-right: 6px solid transparent;
+                border-bottom: 6px solid base.$color-white;
+                border-left: 6px solid transparent;
+            }
+        }
+    }
+
+    .comp--label__info:hover {
+        color: base.$color-monsoon;
+
+        .comp--label__info__message {
+            // To ensure that the info message appears above the search bar component, which has a z-index of 1, the z-index is set to 2. 
+            // This stops the input field from hiding the info message.
+            z-index: 2;
+            top: 28px;
+            opacity: 1;
+            visibility: visible;
+        }
+
+        &.comp--label__info--sm {
+            .comp--label__info__message {
+                top: 26px;
+            }
+        }
+    }
+
+    .comp--label__info--md {
+        font-size: 14px;
+    }
+
+    .comp--label__info--lg {
+        font-size: 16px;
+    }
+}
+
+.comp--label {
+    .comp--label--required {
+        position: relative;
+
+        &:after {
+            content: '*';
+            color: base.$color-firebrick;
+            padding: 0 4px;
+            position: relative;
+            top: -2px;
+        }
+    }
+}

@@ -1,0 +1,203 @@
+@use 'sass:color';
+@use '@tracxn/pattern-base-variables/base.scss';
+
+.icon-dropdown {
+    position: relative;
+    display: inline-block;
+    min-width: auto !important;
+
+    > span {
+        cursor: pointer;
+    }
+
+    //  can be used as generic
+    .icon-dropdown-btn {
+        display: inline-block;
+        width: 30px;
+        height: 30px;
+        padding: 12px 0;
+        position: relative;
+        border-radius: 50%;
+        background: base.$color-solitude;
+        text-align: center;
+        font-size: 0;
+        color: transparent;
+        &:before,
+        &:after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            margin-left: -2px;
+        }
+        &:before,
+        &:after,
+        .dot {
+            display: inline-block;
+            width: 4px;
+            height: 4px;
+            background: base.$color-french-gray;
+            border-radius: 50%;
+        }
+        &:hover,
+        &:focus,
+        &:active {
+            background: base.$color-french-gray;
+            &:before,
+            &:after,
+            .dot {
+                background: base.$color-dark-gray;
+            }
+        }
+        &:before {
+            top: 7px;
+        }
+        &:after {
+            bottom: 7px;
+        }
+    }
+    &.icon-dropdown--inverted-icon-color {
+        .icon-dropdown-btn {
+            background: color.change(base.$color-solitude, $alpha: 0.1);
+            &:before,
+            &:after,
+            .dot {
+                background: color.change(base.$color-solitude, $alpha: 0.9);
+            }
+        }
+    }
+    &.icon-dropdown--rotate-icon {
+        .icon-dropdown-btn {
+            transform: rotate(90deg);
+        }
+        &.icon-dropdown--icon-slim {
+            .icon-dropdown__list {
+                margin-left: 24px;
+                top: 10px;
+            }
+            &.icon-dropdown--horizontal {
+                .icon-dropdown__list {
+                    margin-left: 0;
+                }
+            }
+        }
+    }
+    &.icon-dropdown--icon-slim {
+        .icon-dropdown-btn {
+            width: auto;
+            height: auto;
+            padding: 12px 4px;
+            background: transparent;
+        }
+    }
+    &.icon-dropdown-popper {
+        .icon-dropdown-popper__list {
+            width: auto;
+            max-width: 300px;
+            max-height: 300px;
+            overflow: auto;
+            padding: 0 0;
+            list-style: none;
+            background: base.$color-white;
+            border-radius: 6px;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 0;
+            .icon-dropdown-popper__item {
+                flex: 1;
+                text-align: left;
+                > span {
+                    padding: 4px 8px 4px 8px;
+                    color: base.$color-dark-gray;
+                    font-size: 12px;
+                    text-decoration: none;
+                    border-left: 3px solid transparent;
+                    transition: all 0.1s base.$animation-curve-two;
+                    &:hover {
+                        background: base.$color-white-smoke;
+                    }
+                    &.icon-dropdown-popper__item--disable-hover {
+                        border-left: none;
+                        &:hover {
+                            border-left: none;
+                        }
+                    }
+                    i {
+                        &:before {
+                            margin-left: 0;
+                            margin-right: 0;
+                        }
+                    }
+                }
+            }
+            .icon-dropdown-popper__item--non-compact {
+                span {
+                    padding: 8px 16px 8px 12px;
+                }
+            }
+            .icon-dropdown-popper__item--active {
+                background: base.$color-solitude;
+                span {
+                    color: base.$color-mine-shaft;
+                }
+            }
+            .icon-dropdown-popper__item--disabled {
+                opacity: 0.5;
+                > span {
+                    pointer-events: none;
+                }
+            }
+            .icon-dropdown-popper__item--grouped {
+                align-items: baseline;
+                font-size: 12px;
+            }
+            .dropdown__item--category--unselectable {
+                span {
+                    color: base.$color-french-gray;
+                }
+            }
+            .dropdown__item--category--selectable {
+                span {
+                    color: base.$color-mine-shaft;
+                }
+            }
+            .icon-dropdown-popper__item--single {
+                align-items: baseline;
+                span {
+                    padding-left: 16px;
+                }
+            }
+        }
+        &.icon-dropdown--horizontal {
+            .icon-dropdown-popper__list {
+                flex-direction: row;
+                margin-left: 0;
+                top: 40px;
+            }
+            .icon-dropdown-popper__item {
+                > span {
+                    width: auto;
+                    padding: 4px 8px;
+                    border-left: 0;
+                    border-bottom: 3px solid transparent;
+                }
+            }
+            .icon-dropdown-popper__item--active {
+                > span {
+                    border-bottom: 3px solid base.$color-aluminum;
+                    border-left: 0;
+                }
+            }
+        }
+        .icon-dropdown-popper__list::-webkit-scrollbar {
+            width: 5px;
+            border-radius: 50px;
+            background-color: base.$color-white;
+        }
+        .icon-dropdown-popper__list::-webkit-scrollbar-thumb {
+            background-color: base.$color-solitude;
+            border: 0px solid base.$color-solitude;
+            border-radius: 50px;
+        }
+    }
+}

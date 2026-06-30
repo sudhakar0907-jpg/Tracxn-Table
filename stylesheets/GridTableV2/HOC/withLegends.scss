@@ -1,0 +1,29 @@
+@use '@tracxn/pattern-base-variables/base.scss';
+
+.comp--gridtable__has-legends {
+    .comp--gridtable__row-cell {
+        position: relative;
+        z-index: 0; // Required for legends :before background
+    }
+    .comp--gridtable__row-cell--legend {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+    }
+}
+
+// Legend bar styles
+.comp--gridtable__legend-bar {
+    text-align: right;
+    font-size: 13px;
+    .comp--gridtable__legend-indicator {
+        display: inline-block;
+        span {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+        }
+    }
+}

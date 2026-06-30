@@ -1,0 +1,197 @@
+@use 'sass:color';
+@use '@tracxn/pattern-base-variables/base.scss';
+
+$input-disabled-check: url('data:image/svg+xml,<svg width="318" height="42" viewBox="0 0 318 42" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M428 -8.5L451 44.5M423 -6.5L446 46.5M418 -4.5L441 48.5M413 -2.5L436 50.5M407 -2.5L430 50.5M401 -2.5L424 50.5M395 -2.5L418 50.5M389 -2.5L412 50.5M383 -2.5L406 50.5M377 -2.5L400 50.5M371 -2.5L394 50.5M365 -2.5L388 50.5M359 -2.5L382 50.5M353 -2.5L376 50.5M347 -2.5L370 50.5M341 -2.5L364 50.5M335 -2.5L358 50.5M329 -2.5L352 50.5M323 -2.5L346 50.5M317 -2.5L340 50.5M311 -2.5L334 50.5M305 -2.5L328 50.5M299 -2.5L322 50.5M293 -2.5L316 50.5M287 -2.5L310 50.5M281 -2.5L304 50.5M275 -2.5L298 50.5M269 -2.5L292 50.5M263 -2.5L286 50.5M257 -2.5L280 50.5M251 -2.5L274 50.5M245 -2.5L268 50.5M239 -2.5L262 50.5M233 -2.5L256 50.5M227 -2.5L250 50.5M221 -2.5L244 50.5M215 -2.5L238 50.5M209 -2.5L232 50.5M203 -2.5L226 50.5M197 -2.5L220 50.5M191 -2.5L214 50.5M185 -2.5L208 50.5M179 -2.5L202 50.5M173 -2.5L196 50.5M167 -2.5L190 50.5M161 -2.5L184 50.5M155 -2.5L178 50.5M149 -2.5L172 50.5M143 -2.5L166 50.5M137 -2.5L160 50.5M131 -2.5L154 50.5M125 -2.5L148 50.5M119 -2.5L142 50.5M113 -2.5L136 50.5M107 -2.5L130 50.5M101 -2.5L124 50.5M95 -2.5L118 50.5M89 -2.5L112 50.5M83 -2.5L106 50.5M77 -2.5L100 50.5M71 -2.5L94 50.5M65 -2.5L88 50.5M59 -2.5L82 50.5M53 -2.5L76 50.5M47 -2.5L70 50.5M41 -2.5L64 50.5M35 -2.5L58 50.5M29 -2.5L52 50.5M23 -2.5L46 50.5M17 -2.5L40 50.5M11 -2.5L34 50.5M5 -2.5L28 50.5M-1 -2.5L22 50.5M-7 -2.5L16 50.5M-13 -2.5L10 50.5M-19 -2.5L4 50.5M-25 -2.5L-2 50.5M-31 -2.5L-8 50.5M-37 -2.5L-14 50.5M-43 -2.5L-20 50.5M-49 -2.5L-26 50.5M-55 -2.5L-32 50.5M-61 -2.5L-38 50.5M-67 -2.5L-44 50.5M-73 -2.5L-50 50.5M-79 -2.5L-56 50.5M-85 -2.5L-62 50.5M-91 -2.5L-68 50.5M-97 -2.5L-74 50.5M-103 -2.5L-80 50.5M-109 -2.5L-86 50.5M-115 -2.5L-92 50.5M-121 -2.5L-98 50.5M-127 -2.5L-104 50.5M-133 -2.5L-110 50.5" stroke="%23BDBDBD" stroke-opacity="0.6" /></svg>');
+$input-check: url('data:image/svg+xml,<svg width="9" height="7" viewBox="0 0 9 7" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 3.5L3.5 6L8.5 1" stroke="white" /></svg>');
+$input-check-disabled: url('data:image/svg+xml,<svg width="9" height="7" viewBox="0 0 9 7" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 3.5L3.5 6L8.5 1" stroke="#999999" /></svg>');
+
+.comp--input {
+    &.comp--input--sm {
+        /**
+         * Both the line-height and the font-size in'sm' are '12px'; in this instance, the line-box ignores the '12px' line-height and takes '14px' height. 
+         * The input height then changes to '32px'. Thus, keep the height at '30px', as it has been added here.
+         * 30px breakdown - (12px + 16px + 2px) --> (line-height + 8px padding top-bottom + 1px border)
+         */
+        height: 30px;
+    }
+
+    &.comp--input--md {
+        font-size: 14px;
+        line-height: 16px;
+    }
+
+    &.comp--input--lg {
+        font-size: 16px;
+    }
+}
+
+input[type='radio'].comp--input,
+input[type='checkbox'].comp--input {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    margin: 0;
+    padding: 0;
+
+    &:hover,
+    &:checked,
+    &:focus:hover,
+    &:focus:checked,
+    &:focus:checked.comp--input--highlight,
+    &:checked:hover.comp--input--highlight,
+    &:focus:checked.comp--input--error,
+    &:checked:hover.comp--input--error {
+        border-color: base.$color-bright-navy-blue;
+    }
+
+    &:focus,
+    &:disabled,
+    &:disabled.comp--input--highlight,
+    &:disabled.comp--input--highlight:hover {
+        outline: none;
+        background-color: base.$color-white;
+        border-color: base.$color-french-gray;
+    }
+
+    &:hover.comp--input--highlight,
+    &:focus.comp--input--highlight {
+        border-color: base.$color-pumpkin-orange;
+    }
+
+    &:hover.comp--input--error,
+    &:focus.comp--input--error {
+        border-color: base.$color-firebrick;
+    }
+
+    &:focus.comp--input--highlight {
+        background-color: base.$color-seashell;
+    }
+
+    &:focus.comp--input--error {
+        background-color: base.$color-very-light-pink;
+    }
+
+    &:checked,
+    &:focus:checked.comp--input--highlight,
+    &:focus:checked.comp--input--error {
+        background-color: base.$color-bright-navy-blue;
+    }
+
+    &:disabled,
+    &:disabled.comp--input--highlight,
+    &:disabled.comp--input--error {
+        background-image: $input-disabled-check;
+    }
+
+    &:disabled:checked,
+    &:disabled:checked.comp--input--highlight,
+    &:disabled:checked.comp--input--error {
+        background-color: color.change(base.$color-french-gray, $alpha: 0.3);
+        border-color: base.$color-french-gray;
+    }
+
+    &.comp--input--sm {
+        height: 12px;
+        min-height: 12px;
+        min-width: 12px;
+        width: 12px;
+    }
+
+    &.comp--input--md {
+        height: 14px;
+        min-height: 14px;
+        min-width: 14px;
+        width: 14px;
+    }
+
+    &.comp--input--lg {
+        height: 16px;
+        min-height: 16px;
+        min-width: 16px;
+        width: 16px;
+    }
+
+    &+label {
+        display: inline-block;
+        margin-left: 8px;
+        margin-bottom: 0;
+        cursor: pointer;
+        font-weight: normal;
+    }
+
+    &:disabled+label,
+    &[readonly]+label {
+        cursor: not-allowed;
+        color: base.$color-aluminum;
+    }
+
+
+}
+
+input[type='radio'].comp--input {
+    &:checked:after {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background-color: base.$color-bright-navy-blue;
+        border: 2px solid base.$color-white;
+        border-radius: 50%;
+    }
+
+    &:disabled:checked:after {
+        background-color: base.$color-french-gray;
+    }
+}
+
+input[type='checkbox'].comp--input {
+    &:checked {
+        background-image: $input-check;
+        border: none;
+    }
+
+    &:checked:disabled {
+        background-image: $input-check-disabled;
+
+        &:after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 1px solid base.$color-french-gray;
+            border-radius: 2px;
+        }
+    }
+
+    &:checked,
+    &:checked:disabled {
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: 82%;
+    }
+}
+
+input[type='checkbox']:not(:checked).comp--input {
+    &.comp--input--partially-checked:after {
+        content: '';
+        background-color: base.$color-bright-navy-blue;
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        border: 1px solid base.$color-white;
+        border-radius: 3px;
+    }
+
+    &.comp--input--partially-checked:disabled {
+        cursor: not-allowed;
+        background-image: none;
+    }
+
+    &.comp--input--partially-checked:disabled:hover {
+        border-color: base.$color-french-gray;
+    }
+
+    &.comp--input--partially-checked:disabled:after {
+        background: color.change(base.$color-french-gray, $alpha: 0.3);
+    }
+}

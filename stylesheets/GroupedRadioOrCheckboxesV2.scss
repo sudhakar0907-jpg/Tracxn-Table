@@ -1,0 +1,60 @@
+@use '@tracxn/pattern-base-variables/base.scss';
+
+.comp--grouped-radio-checkboxes {
+    .comp--grouped-radio-checkboxes__radio-checkbox {
+        .comp--grouped-radio-checkboxes__radio-checkbox__input--show-as-button {
+            display: none;
+
+            +label {
+                margin-left: 0;
+            }
+
+            &:checked+label {
+                color: base.$color-white;
+                background: base.$color-bright-navy-blue;
+                border-color: base.$color-bright-navy-blue;
+            }
+        }
+
+        .comp--grouped-radio-checkboxes__radio-checkbox__label {
+
+            &+.fa,
+            &+span>.fa {
+                line-height: normal;
+            }
+
+            &+span:has(.fa) {
+                display: flex;
+                align-items: center;
+            }
+
+            &.comp--grouped-radio-checkboxes__radio-checkbox__label--sm {
+                line-height: 12px;
+
+                &+.fa,
+                &+span>.fa {
+                    font-size: 12px;
+                }
+            }
+
+            &.comp--grouped-radio-checkboxes__radio-checkbox__label--md {
+                font-size: 14px;
+                line-height: 16px;
+
+                &+.fa,
+                &+span>.fa {
+                    font-size: 14px;
+                }
+            }
+
+            &.comp--grouped-radio-checkboxes__radio-checkbox__label--lg {
+                font-size: 16px;
+
+                &+.fa,
+                &+span>.fa {
+                    font-size: 16px;
+                }
+            }
+        }
+    }
+}
